@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Company Registration{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card" style="max-width:550px;">
+        <div class="text-center portal-icon">🏢</div>
+        <h2 class="text-center">Company Registration</h2>
+        <p class="text-center subtitle">Register to start recruiting on campus</p>
+
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Company Name <span class="text-danger">*</span></label>
+                    <input type="text" name="company_name" class="form-control" required placeholder="e.g. Google Inc.">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">HR Contact <span class="text-danger">*</span></label>
+                    <input type="text" name="hr_contact" class="form-control" required placeholder="HR phone/name">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" required placeholder="hr@company.com">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control" required placeholder="Choose a strong password" minlength="6">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Website</label>
+                <input type="url" name="website" class="form-control" placeholder="https://www.company.com">
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Company Description</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Brief about your company..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-login" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                <i class="bi bi-building-add me-2"></i>Register Company
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="text-muted small">Already registered? <a href="{{ url_for('company_login') }}">Login here</a></p>
+            <a href="{{ url_for('index') }}" class="text-decoration-none text-secondary small">
+                <i class="bi bi-arrow-left me-1"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

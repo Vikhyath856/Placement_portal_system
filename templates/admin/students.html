@@ -1,0 +1,82 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Manage Students{% endblock %}
+{% block page_heading %}Manage Students{% endblock %}
+{% block admin_content %}
+
+<h2 class="page-title"><i class="bi bi-people me-2"></i>Manage Students</h2>
+
+<div class="search-bar">
+    <form method="GET" class="d-flex gap-2">
+        <input type="text" name="search" class="form-control" placeholder="Search by name, ID or phone..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-search me-1"></i>Search
+        </button>
+        {% if search %}
+            <a href="{{ url_for('admin_students') }}" class="btn btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>CGPA</th>
+                    <th>Phone</th>
+                    <th>Blacklisted</th>
+                    <th>Registered On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td class="fw-semibold">{{ student.name }}</td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>
+                        <span class="badge {% if student.cgpa >= 8 %}bg-success{% elif student.cgpa >= 6 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                            {{ student.cgpa }}
+                        </span>
+                    </td>
+                    <td>{{ student.phone or 'N/A' }}</td>
+                    <td>
+                        {% if student.is_blacklisted == 1 %}
+                            <span class="badge badge-blacklisted">Yes</span>
+                        {% else %}
+                            <span class="badge bg-secondary">No</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ student.created_at[:10] }}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="{{ url_for('blacklist_student', student_id=student.id) }}"
+                               class="btn btn-sm {% if student.is_blacklisted %}btn-outline-success{% else %}btn-danger{% endif %}">
+                                {% if student.is_blacklisted %}Unblacklist{% else %}<i class="bi bi-slash-circle"></i> Blacklist{% endif %}
+                            </a>
+                            <a href="{{ url_for('delete_student', student_id=student.id) }}" class="btn btn-outline-danger btn-sm"
+                               onclick="return confirm('Delete this student?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="10" class="text-center text-muted py-4">No students found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

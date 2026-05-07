@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex" style="min-height:100vh;">
+    <div class="sidebar" style="width:250px; min-width:250px; background-color:#0f2027;">
+        <div class="text-center text-white py-3 mb-2">
+            <i class="bi bi-building" style="font-size:2rem;"></i>
+            <div class="fw-bold mt-1">{{ session.company_name }}</div>
+            <small class="text-secondary">Company Portal</small>
+        </div>
+        <nav class="nav flex-column px-2">
+            <a class="nav-link {% if request.endpoint == 'company_dashboard' %}active{% endif %}" href="{{ url_for('company_dashboard') }}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a class="nav-link {% if request.endpoint == 'create_drive' %}active{% endif %}" href="{{ url_for('create_drive') }}">
+                <i class="bi bi-plus-circle"></i> Create Drive
+            </a>
+            <hr style="border-color:#34495e;">
+            <a class="nav-link text-danger" href="{{ url_for('company_logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1">
+        <nav class="navbar px-4" style="background-color:#203a43;">
+            <span class="navbar-brand text-white">{% block page_heading %}Dashboard{% endblock %}</span>
+            <div class="ms-auto">
+                <span class="text-white"><i class="bi bi-building me-1"></i>{{ session.company_name }}</span>
+            </div>
+        </nav>
+        <div class="content-area">
+            {% block company_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

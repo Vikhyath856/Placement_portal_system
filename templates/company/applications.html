@@ -1,0 +1,107 @@
+{% extends 'company/base_company.html' %}
+{% block title %}Drive Applications{% endblock %}
+{% block page_heading %}Drive Applications{% endblock %}
+{% block company_content %}
+
+<h2 class="page-title"><i class="bi bi-people me-2"></i>Applications for: {{ drive.job_title }}</h2>
+
+<div class="table-card mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <small class="text-muted">Job Title</small>
+            <div class="fw-semibold">{{ drive.job_title }}</div>
+        </div>
+        <div class="col-md-2">
+            <small class="text-muted">Package</small>
+            <div>{{ drive.package or 'N/A' }}</div>
+        </div>
+        <div class="col-md-2">
+            <small class="text-muted">Location</small>
+            <div>{{ drive.location or 'N/A' }}</div>
+        </div>
+        <div class="col-md-3">
+            <small class="text-muted">Deadline</small>
+            <div>{{ drive.application_deadline }}</div>
+        </div>
+        <div class="col-md-2">
+            <small class="text-muted">Total Applicants</small>
+            <div class="fw-semibold text-primary">{{ applications | length }}</div>
+        </div>
+    </div>
+</div>
+
+{% if applications %}
+    {% for app in applications %}
+    <div class="table-card mb-3">
+        <div class="row align-items-start">
+            <div class="col-md-4">
+                <h6 class="fw-bold mb-1">{{ app.name }}</h6>
+                <div class="text-muted small">
+                    <i class="bi bi-hash"></i> {{ app.roll_number }} &nbsp;|&nbsp;
+                    <i class="bi bi-mortarboard"></i> {{ app.department }}
+                </div>
+                <div class="text-muted small mt-1">
+                    <i class="bi bi-award"></i> CGPA: {{ app.cgpa }} &nbsp;|&nbsp;
+                    <i class="bi bi-telephone"></i> {{ app.phone or 'N/A' }}
+                </div>
+                {% if app.skills %}
+                    <div class="mt-1">
+                        <small class="text-muted">Skills: </small>
+                        <small>{{ app.skills }}</small>
+                    </div>
+                {% endif %}
+                {% if app.resume_filename %}
+                    <a href="{{ url_for('static', filename='uploads/' + app.resume_filename) }}" target="_blank" class="btn btn-outline-secondary btn-sm mt-2">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>View Resume
+                    </a>
+                {% endif %}
+            </div>
+            <div class="col-md-3">
+                <small class="text-muted">Applied On</small>
+                <div>{{ app.application_date[:10] }}</div>
+                <div class="mt-2">
+                    {% if app.status == 'Applied' %}
+                        <span class="badge badge-applied">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span class="badge badge-shortlisted">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span class="badge badge-selected">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span class="badge badge-rejected">Rejected</span>
+                    {% endif %}
+                </div>
+                {% if app.remarks %}
+                    <div class="mt-1 small text-muted">Remarks: {{ app.remarks }}</div>
+                {% endif %}
+            </div>
+            <div class="col-md-5">
+                <form method="POST" action="{{ url_for('update_application_status', app_id=app.id) }}">
+                    <label class="form-label fw-semibold small">Update Status</label>
+                    <select name="status" class="form-select form-select-sm mb-2">
+                        <option value="Applied" {% if app.status == 'Applied' %}selected{% endif %}>Applied</option>
+                        <option value="Shortlisted" {% if app.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                        <option value="Selected" {% if app.status == 'Selected' %}selected{% endif %}>Selected</option>
+                        <option value="Rejected" {% if app.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <input type="text" name="remarks" class="form-control form-control-sm mb-2"
+                           placeholder="Add remarks (optional)" value="{{ app.remarks or '' }}">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-save me-1"></i>Update
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="table-card text-center py-5 text-muted">
+        <i class="bi bi-inbox" style="font-size:3rem;"></i>
+        <p class="mt-2">No applications received yet for this drive.</p>
+    </div>
+{% endif %}
+
+<a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary mt-2">
+    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+</a>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex" style="min-height:100vh;">
+    <div class="sidebar" style="width:250px; min-width:250px;">
+        <div class="text-center text-white py-3 mb-2">
+            <i class="bi bi-mortarboard-fill" style="font-size:2rem;"></i>
+            <div class="fw-bold mt-1">Placement Portal</div>
+            <small class="text-secondary">Admin Panel</small>
+        </div>
+        <nav class="nav flex-column px-2">
+            <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a class="nav-link {% if request.endpoint == 'admin_companies' %}active{% endif %}" href="{{ url_for('admin_companies') }}">
+                <i class="bi bi-building"></i> Companies
+            </a>
+            <a class="nav-link {% if request.endpoint == 'admin_students' %}active{% endif %}" href="{{ url_for('admin_students') }}">
+                <i class="bi bi-people"></i> Students
+            </a>
+            <a class="nav-link {% if request.endpoint == 'admin_drives' %}active{% endif %}" href="{{ url_for('admin_drives') }}">
+                <i class="bi bi-briefcase"></i> Placement Drives
+            </a>
+            <a class="nav-link {% if request.endpoint == 'admin_applications' %}active{% endif %}" href="{{ url_for('admin_applications') }}">
+                <i class="bi bi-file-earmark-text"></i> Applications
+            </a>
+            <hr style="border-color:#34495e;">
+            <a class="nav-link text-danger" href="{{ url_for('admin_logout') }}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1">
+        <nav class="navbar navbar-expand-lg top-navbar px-4" style="background-color:#34495e;">
+            <span class="navbar-brand text-white">{% block page_heading %}Dashboard{% endblock %}</span>
+            <div class="ms-auto">
+                <span class="text-white"><i class="bi bi-person-circle me-1"></i>Admin</span>
+            </div>
+        </nav>
+        <div class="content-area">
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

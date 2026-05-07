@@ -1,0 +1,72 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Placement Drives{% endblock %}
+{% block page_heading %}Placement Drives{% endblock %}
+{% block admin_content %}
+
+<h2 class="page-title"><i class="bi bi-briefcase me-2"></i>All Placement Drives</h2>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Drive ID</th>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Package</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for drive in drives %}
+                <tr>
+                    <td>{{ drive.id }}</td>
+                    <td class="fw-semibold">{{ drive.company_name }}</td>
+                    <td>{{ drive.job_title }}</td>
+                    <td>{{ drive.package or 'N/A' }}</td>
+                    <td>{{ drive.location or 'N/A' }}</td>
+                    <td>{{ drive.application_deadline }}</td>
+                    <td>
+                        {% if drive.drive_status == 'Approved' %}
+                            <span class="badge badge-approved">Approved</span>
+                        {% elif drive.drive_status == 'Rejected' %}
+                            <span class="badge badge-rejected">Rejected</span>
+                        {% elif drive.drive_status == 'Closed' %}
+                            <span class="badge badge-closed">Closed</span>
+                        {% else %}
+                            <span class="badge badge-pending">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            {% if drive.drive_status == 'Pending' %}
+                                <a href="{{ url_for('approve_drive', drive_id=drive.id) }}" class="btn btn-success btn-sm">
+                                    <i class="bi bi-check-lg"></i> Approve
+                                </a>
+                                <a href="{{ url_for('reject_drive', drive_id=drive.id) }}" class="btn btn-warning btn-sm">
+                                    <i class="bi bi-x-lg"></i> Reject
+                                </a>
+                            {% elif drive.drive_status == 'Rejected' %}
+                                <a href="{{ url_for('approve_drive', drive_id=drive.id) }}" class="btn btn-success btn-sm">
+                                    <i class="bi bi-check-lg"></i> Approve
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">No action needed</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">No placement drives found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

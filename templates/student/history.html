@@ -1,0 +1,96 @@
+{% extends 'student/base_student.html' %}
+{% block title %}Placement History{% endblock %}
+{% block page_heading %}Placement History{% endblock %}
+{% block student_content %}
+
+<h2 class="page-title"><i class="bi bi-clock-history me-2"></i>My Placement History</h2>
+
+{% if history %}
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <div class="stat-card blue">
+                <h3>{{ history | length }}</h3>
+                <p>Total Applications</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card green">
+                <h3>
+                    {% set sel = namespace(count=0) %}
+                    {% for h in history %}{% if h.status == 'Selected' %}{% set sel.count = sel.count + 1 %}{% endif %}{% endfor %}
+                    {{ sel.count }}
+                </h3>
+                <p>Selected</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card purple">
+                <h3>
+                    {% set sh = namespace(count=0) %}
+                    {% for h in history %}{% if h.status == 'Shortlisted' %}{% set sh.count = sh.count + 1 %}{% endif %}{% endfor %}
+                    {{ sh.count }}
+                </h3>
+                <p>Shortlisted</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card red">
+                <h3>
+                    {% set rej = namespace(count=0) %}
+                    {% for h in history %}{% if h.status == 'Rejected' %}{% set rej.count = rej.count + 1 %}{% endif %}{% endfor %}
+                    {{ rej.count }}
+                </h3>
+                <p>Rejected</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Package</th>
+                        <th>Location</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in history %}
+                    <tr>
+                        <td class="fw-semibold">{{ h.company_name }}</td>
+                        <td>{{ h.job_title }}</td>
+                        <td>{{ h.package or 'N/A' }}</td>
+                        <td>{{ h.location or 'N/A' }}</td>
+                        <td>{{ h.application_date[:10] }}</td>
+                        <td>
+                            {% if h.status == 'Applied' %}
+                                <span class="badge badge-applied">Applied</span>
+                            {% elif h.status == 'Shortlisted' %}
+                                <span class="badge badge-shortlisted">Shortlisted</span>
+                            {% elif h.status == 'Selected' %}
+                                <span class="badge badge-selected">🎉 Selected</span>
+                            {% elif h.status == 'Rejected' %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="table-card text-center py-5 text-muted">
+        <i class="bi bi-clock-history" style="font-size:3rem;"></i>
+        <p class="mt-3">No placement history yet.</p>
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary mt-2">
+            <i class="bi bi-briefcase me-1"></i>Browse Available Drives
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block admin_content %}
+
+<h2 class="page-title"><i class="bi bi-speedometer2 me-2"></i>Dashboard Overview</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card blue">
+            <h3>{{ total_students }}</h3>
+            <p><i class="bi bi-people me-1"></i>Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card green">
+            <h3>{{ total_companies }}</h3>
+            <p><i class="bi bi-building me-1"></i>Approved Companies</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card orange">
+            <h3>{{ total_drives }}</h3>
+            <p><i class="bi bi-briefcase me-1"></i>Placement Drives</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card purple">
+            <h3>{{ total_applications }}</h3>
+            <p><i class="bi bi-file-earmark-text me-1"></i>Total Applications</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <div class="stat-card red">
+            <h3>{{ pending_companies }}</h3>
+            <p><i class="bi bi-hourglass-split me-1"></i>Companies Pending Approval</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card teal">
+            <h3>{{ pending_drives }}</h3>
+            <p><i class="bi bi-hourglass-split me-1"></i>Drives Pending Approval</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3">Quick Actions</h5>
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('admin_companies') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-building me-2"></i>Manage Companies
+                </a>
+                <a href="{{ url_for('admin_students') }}" class="btn btn-outline-success">
+                    <i class="bi bi-people me-2"></i>Manage Students
+                </a>
+                <a href="{{ url_for('admin_drives') }}" class="btn btn-outline-warning">
+                    <i class="bi bi-briefcase me-2"></i>Manage Placement Drives
+                </a>
+                <a href="{{ url_for('admin_applications') }}" class="btn btn-outline-info">
+                    <i class="bi bi-file-earmark-text me-2"></i>View All Applications
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3">Pending Approvals</h5>
+            {% if pending_companies > 0 %}
+                <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-exclamation-triangle me-2"></i>{{ pending_companies }} company(ies) awaiting approval</span>
+                    <a href="{{ url_for('admin_companies') }}" class="btn btn-sm btn-warning">Review</a>
+                </div>
+            {% endif %}
+            {% if pending_drives > 0 %}
+                <div class="alert alert-info d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-info-circle me-2"></i>{{ pending_drives }} drive(s) awaiting approval</span>
+                    <a href="{{ url_for('admin_drives') }}" class="btn btn-sm btn-info">Review</a>
+                </div>
+            {% endif %}
+            {% if pending_companies == 0 and pending_drives == 0 %}
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle me-2"></i>No pending approvals at this time.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

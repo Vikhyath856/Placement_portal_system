@@ -1,0 +1,113 @@
+{% extends 'student/base_student.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block page_heading %}Student Dashboard{% endblock %}
+{% block student_content %}
+
+<h2 class="page-title"><i class="bi bi-speedometer2 me-2"></i>My Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <h3>{{ approved_drives | length }}</h3>
+            <p><i class="bi bi-briefcase me-1"></i>Available Drives</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <h3>{{ my_applications | length }}</h3>
+            <p><i class="bi bi-file-earmark-text me-1"></i>My Applications</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card orange">
+            <h3>
+                {% set selected_count = namespace(count=0) %}
+                {% for app in my_applications %}
+                    {% if app.status == 'Selected' %}
+                        {% set selected_count.count = selected_count.count + 1 %}
+                    {% endif %}
+                {% endfor %}
+                {{ selected_count.count }}
+            </h3>
+            <p><i class="bi bi-trophy me-1"></i>Selections</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-briefcase me-2"></i>Available Placement Drives</h5>
+            {% if approved_drives %}
+                {% for drive in approved_drives %}
+                <div class="drive-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ drive.job_title }}</h6>
+                            <div class="company-name small"><i class="bi bi-building me-1"></i>{{ drive.company_name }}</div>
+                            <div class="text-muted small mt-1">
+                                {% if drive.package %}<span class="me-2"><i class="bi bi-cash me-1"></i>{{ drive.package }}</span>{% endif %}
+                                {% if drive.location %}<span class="me-2"><i class="bi bi-geo-alt me-1"></i>{{ drive.location }}</span>{% endif %}
+                            </div>
+                            <div class="text-muted small">
+                                <i class="bi bi-calendar-x me-1"></i>Deadline: {{ drive.application_deadline }}
+                            </div>
+                        </div>
+                        <a href="{{ url_for('apply_drive', drive_id=drive.id) }}" class="btn btn-success btn-sm ms-2"
+                           onclick="return confirm('Apply for {{ drive.job_title }} at {{ drive.company_name }}?')">
+                            <i class="bi bi-send me-1"></i>Apply
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-muted"><strong>Eligibility:</strong> {{ drive.eligibility_criteria[:80] }}...</small>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                    <p class="mt-2 small">No new drives available right now.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-check me-2"></i>My Applications</h5>
+            {% if my_applications %}
+                {% for app in my_applications %}
+                <div class="drive-card applied">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ app.job_title }}</h6>
+                            <div class="company-name small"><i class="bi bi-building me-1"></i>{{ app.company_name }}</div>
+                            <div class="text-muted small mt-1">
+                                <i class="bi bi-calendar me-1"></i>Applied: {{ app.application_date[:10] }}
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            {% if app.status == 'Applied' %}
+                                <span class="badge badge-applied">Applied</span>
+                            {% elif app.status == 'Shortlisted' %}
+                                <span class="badge badge-shortlisted">Shortlisted</span>
+                            {% elif app.status == 'Selected' %}
+                                <span class="badge badge-selected">🎉 Selected</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-file-earmark" style="font-size:2rem;"></i>
+                    <p class="mt-2 small">You haven't applied for any drives yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

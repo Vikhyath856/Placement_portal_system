@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Placement Portal - Home{% endblock %}
+{% block content %}
+
+<nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <i class="bi bi-mortarboard-fill me-2"></i>Placement Portal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('admin_login') }}">Admin Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('company_login') }}">Company Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('student_login') }}">Student Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="hero-section">
+    <div class="container">
+        <div class="portal-icon">🎓</div>
+        <h1>Campus Placement Portal</h1>
+        <p>Connecting students with top companies for their dream careers</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url_for('student_register') }}" class="btn btn-primary btn-lg px-4 py-2">
+                <i class="bi bi-person-plus me-2"></i>Register as Student
+            </a>
+            <a href="{{ url_for('company_register') }}" class="btn btn-outline-light btn-lg px-4 py-2">
+                <i class="bi bi-building me-2"></i>Register as Company
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center mb-5 fw-bold text-dark">Who can use this portal?</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="role-card">
+                <div class="icon">👨‍💼</div>
+                <h4>Admin</h4>
+                <p>Manage all companies, students, placement drives, and view placement analytics from a central dashboard.</p>
+                <a href="{{ url_for('admin_login') }}" class="btn btn-outline-dark btn-sm mt-2">Admin Login</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="role-card">
+                <div class="icon">🏢</div>
+                <h4>Company</h4>
+                <p>Register your company, create placement drives, manage student applications and update their selection status.</p>
+                <div class="d-flex gap-2 justify-content-center mt-2">
+                    <a href="{{ url_for('company_register') }}" class="btn btn-outline-primary btn-sm">Register</a>
+                    <a href="{{ url_for('company_login') }}" class="btn btn-primary btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="role-card">
+                <div class="icon">🎓</div>
+                <h4>Student</h4>
+                <p>Browse approved placement drives, apply for jobs, track your application status, and manage your profile.</p>
+                <div class="d-flex gap-2 justify-content-center mt-2">
+                    <a href="{{ url_for('student_register') }}" class="btn btn-outline-success btn-sm">Register</a>
+                    <a href="{{ url_for('student_login') }}" class="btn btn-success btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-4 mt-4">
+    <p class="mb-0">© 2024 Campus Placement Portal | Built with Flask & Bootstrap</p>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'company/base_company.html' %}
+{% block title %}Company Dashboard{% endblock %}
+{% block page_heading %}Company Dashboard{% endblock %}
+{% block company_content %}
+
+<h2 class="page-title"><i class="bi bi-speedometer2 me-2"></i>Company Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Company Details</h5>
+            <table class="table table-borderless mb-0">
+                <tr>
+                    <td class="fw-semibold text-muted" style="width:40%">Company Name</td>
+                    <td>{{ company.company_name }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-muted">Email</td>
+                    <td>{{ company.email }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-muted">HR Contact</td>
+                    <td>{{ company.hr_contact }}</td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-muted">Website</td>
+                    <td>
+                        {% if company.website %}
+                            <a href="{{ company.website }}" target="_blank">{{ company.website }}</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-semibold text-muted">Status</td>
+                    <td><span class="badge badge-approved">Approved</span></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card blue mb-2">
+            <h3>{{ drive_list | length }}</h3>
+            <p><i class="bi bi-briefcase me-1"></i>Total Drives Created</p>
+        </div>
+        <div class="stat-card green">
+            <h3>{% set total_apps = namespace(count=0) %}{% for item in drive_list %}{% set total_apps.count = total_apps.count + item.applicant_count %}{% endfor %}{{ total_apps.count }}</h3>
+            <p><i class="bi bi-people me-1"></i>Total Applicants</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-briefcase me-2"></i>My Placement Drives</h5>
+        <a href="{{ url_for('create_drive') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>Create New Drive
+        </a>
+    </div>
+
+    {% if drive_list %}
+        {% for item in drive_list %}
+        <div class="drive-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h5>{{ item.drive.job_title }}</h5>
+                    <p class="text-muted mb-1">
+                        <i class="bi bi-geo-alt me-1"></i>{{ item.drive.location or 'N/A' }}
+                        &nbsp;|&nbsp;
+                        <i class="bi bi-cash me-1"></i>{{ item.drive.package or 'N/A' }}
+                        &nbsp;|&nbsp;
+                        <i class="bi bi-calendar me-1"></i>Deadline: {{ item.drive.application_deadline }}
+                    </p>
+                    <p class="text-muted mb-0 small">{{ item.drive.job_description[:100] }}...</p>
+                </div>
+                <div class="text-end ms-3">
+                    {% if item.drive.drive_status == 'Approved' %}
+                        <span class="badge badge-approved mb-2 d-block">Approved</span>
+                    {% elif item.drive.drive_status == 'Pending' %}
+                        <span class="badge badge-pending mb-2 d-block">Pending</span>
+                    {% elif item.drive.drive_status == 'Closed' %}
+                        <span class="badge badge-closed mb-2 d-block">Closed</span>
+                    {% else %}
+                        <span class="badge badge-rejected mb-2 d-block">Rejected</span>
+                    {% endif %}
+                    <div class="badge bg-info text-dark mb-2 d-block">{{ item.applicant_count }} Applicants</div>
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+                <a href="{{ url_for('drive_applications', drive_id=item.drive.id) }}" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-people me-1"></i>View Applications
+                </a>
+                <a href="{{ url_for('edit_drive', drive_id=item.drive.id) }}" class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+                {% if item.drive.drive_status != 'Closed' %}
+                    <a href="{{ url_for('close_drive', drive_id=item.drive.id) }}" class="btn btn-outline-secondary btn-sm"
+                       onclick="return confirm('Close this drive?')">
+                        <i class="bi bi-x-circle me-1"></i>Close
+                    </a>
+                {% endif %}
+                <a href="{{ url_for('delete_drive', drive_id=item.drive.id) }}" class="btn btn-outline-danger btn-sm"
+                   onclick="return confirm('Delete this drive?')">
+                    <i class="bi bi-trash"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-briefcase" style="font-size:3rem;"></i>
+            <p class="mt-2">No drives created yet. <a href="{{ url_for('create_drive') }}">Create your first drive!</a></p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

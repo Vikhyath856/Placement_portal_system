@@ -1,0 +1,89 @@
+{% extends 'student/base_student.html' %}
+{% block title %}My Profile{% endblock %}
+{% block page_heading %}My Profile{% endblock %}
+{% block student_content %}
+
+<h2 class="page-title"><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="table-card text-center">
+            <div style="font-size:5rem;">👤</div>
+            <h5 class="fw-bold mt-2">{{ student.name }}</h5>
+            <div class="text-muted">{{ student.department }}</div>
+            <div class="mt-2">
+                <span class="badge {% if student.cgpa >= 8 %}bg-success{% elif student.cgpa >= 6 %}bg-warning text-dark{% else %}bg-danger{% endif %} px-3 py-2">
+                    CGPA: {{ student.cgpa }}
+                </span>
+            </div>
+            <div class="mt-2 text-muted small">
+                <i class="bi bi-hash me-1"></i>{{ student.roll_number }}
+            </div>
+            <div class="text-muted small">
+                <i class="bi bi-envelope me-1"></i>{{ student.email }}
+            </div>
+            {% if student.resume_filename %}
+                <div class="mt-3">
+                    <a href="{{ url_for('static', filename='uploads/' + student.resume_filename) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>View Current Resume
+                    </a>
+                </div>
+            {% else %}
+                <div class="text-muted small mt-3">No resume uploaded yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="table-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-pencil me-2"></i>Edit Profile</h5>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control" required value="{{ student.name }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+                        <select name="department" class="form-select" required>
+                            <option value="Computer Science" {% if student.department == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                            <option value="Information Technology" {% if student.department == 'Information Technology' %}selected{% endif %}>Information Technology</option>
+                            <option value="Electronics" {% if student.department == 'Electronics' %}selected{% endif %}>Electronics</option>
+                            <option value="Mechanical" {% if student.department == 'Mechanical' %}selected{% endif %}>Mechanical</option>
+                            <option value="Civil" {% if student.department == 'Civil' %}selected{% endif %}>Civil</option>
+                            <option value="Electrical" {% if student.department == 'Electrical' %}selected{% endif %}>Electrical</option>
+                            <option value="Data Science" {% if student.department == 'Data Science' %}selected{% endif %}>Data Science</option>
+                            <option value="Other" {% if student.department == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">CGPA <span class="text-danger">*</span></label>
+                        <input type="number" name="cgpa" class="form-control" required value="{{ student.cgpa }}" step="0.01" min="0" max="10">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Phone Number</label>
+                        <input type="tel" name="phone" class="form-control" value="{{ student.phone or '' }}" placeholder="10-digit mobile number">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Skills</label>
+                    <input type="text" name="skills" class="form-control" value="{{ student.skills or '' }}" placeholder="e.g. Python, Java, SQL, React">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Upload Resume (PDF/DOC)</label>
+                    <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+                    {% if student.resume_filename %}
+                        <small class="text-muted">Current: {{ student.resume_filename }}</small>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-save me-2"></i>Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
